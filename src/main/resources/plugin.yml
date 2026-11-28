@@ -1,0 +1,106 @@
+main: com.newlogin.newlogin.NewLogin
+name: NewLogin
+version: 4.0.2
+api-version: "1.21"
+author: Gnu
+description: Authentication plugin for Minecraft with security features.
+
+commands:
+  register:
+    description: Register a new player.
+    usage: /register <password> <confirm_password>
+    aliases: [reg]
+  login:
+    description: Log in an existing player.
+    usage: /login <password>
+    aliases: [l]
+  changepassword:
+    description: Change a player's password.
+    usage: /changepassword <old_password> <new_password> [confirm_password]
+    aliases: [changepass, mudarsenha]
+  resetpassword:
+    description: Reset a player's password administratively or with a recovery code.
+    usage: /resetpassword <player> <new_password> | /resetpassword own <code> <new_password> <confirm_password>
+    aliases: [resetpass]
+  logout:
+    description: Log out the current player.
+    usage: /logout
+    aliases: [sair]
+  unregister:
+    description: Remove a player's registration.
+    usage: /unregister <player> --confirm
+    permission: newlogin.unregister
+  newlogin:
+    description: NewLogin administration commands.
+    usage: /newlogin <reload|info|list|stats|forcelogin|forcelogout|setspawn|backup|help>
+    permission: newlogin.admin
+    aliases: [nl, nlogin]
+  email:
+    description: Manage email confirmation and password recovery.
+    usage: /email <set|remove|show|recover|confirm>
+    aliases: [mail]
+
+permissions:
+  newlogin.*:
+    description: Access to all NewLogin commands.
+    default: op
+    children:
+      newlogin.admin: true
+      newlogin.resetpassword: true
+      newlogin.unregister: true
+      newlogin.bypass.timeout: true
+      newlogin.bypass.lockout: true
+  newlogin.admin:
+    description: Access to NewLogin administration commands.
+    default: op
+    children:
+      newlogin.admin.reload: true
+      newlogin.admin.info: true
+      newlogin.admin.list: true
+      newlogin.admin.stats: true
+      newlogin.admin.forcelogin: true
+      newlogin.admin.forcelogout: true
+      newlogin.admin.setspawn: true
+      newlogin.admin.backup: true
+  newlogin.admin.reload:
+    description: Allows reloading the plugin configuration.
+    default: op
+  newlogin.admin.info:
+    description: Allows viewing basic player information.
+    default: op
+  newlogin.admin.info.ip:
+    description: Allows viewing the full IP address in /newlogin info.
+    default: op
+  newlogin.admin.info.email:
+    description: Allows viewing the full email address in /newlogin info.
+    default: op
+  newlogin.admin.list:
+    description: Allows listing registered players.
+    default: op
+  newlogin.admin.stats:
+    description: Allows viewing plugin statistics.
+    default: op
+  newlogin.admin.forcelogin:
+    description: Allows forcing a player to log in.
+    default: op
+  newlogin.admin.forcelogout:
+    description: Allows forcing a player to log out.
+    default: op
+  newlogin.admin.setspawn:
+    description: Allows setting the login spawn.
+    default: op
+  newlogin.admin.backup:
+    description: Allows creating a manual backup of players.yml.
+    default: op
+  newlogin.resetpassword:
+    description: Allows resetting other players' passwords.
+    default: op
+  newlogin.unregister:
+    description: Allows removing player registrations.
+    default: op
+  newlogin.bypass.timeout:
+    description: Bypasses the login timeout.
+    default: false
+  newlogin.bypass.lockout:
+    description: Bypasses login lockout.
+    default: false

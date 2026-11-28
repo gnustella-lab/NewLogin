@@ -1,0 +1,124 @@
+# NewLogin Configuration File
+# Authentication plugin for Minecraft Paper/Bukkit/Spigot 1.21
+# Version 4.0.2
+
+password:
+  min-length: 6
+  max-length: 32
+  require-strong: false
+  pbkdf2-iterations: 210000
+
+session:
+  login-timeout: 60
+  auto-login: false
+  duration: 3600
+
+security:
+  max-login-attempts: 3
+  lockout-duration: 300
+  ip-max-login-attempts: 12
+  prevent-commands: true
+  prevent-chat: true
+  allowed-commands:
+    - "help"
+    - "rules"
+
+login-spawn:
+  enabled: false
+  world: "world"
+  x: 0.0
+  y: 64.0
+  z: 0.0
+  yaw: 0.0
+  pitch: 0.0
+
+login-protection:
+  invisibility: false
+  blindness: false
+  no-damage: true
+  no-hunger: true
+
+email:
+  enabled: false
+  confirmation-expiry-seconds: 900
+  recovery-expiry-seconds: 900
+  max-code-attempts: 5
+  player-cooldown-seconds: 60
+  ip-cooldown-seconds: 60
+  smtp:
+    host: "smtp.gmail.com"
+    port: 587
+    username: ""
+    password: ""
+    tls: true
+    connection-timeout-ms: 10000
+    read-timeout-ms: 10000
+  from: "noreply@your-server.com"
+  subjects:
+    confirmation: "Confirm your email - Minecraft Server"
+    recovery: "Password recovery - Minecraft Server"
+
+storage:
+  type: "yaml"
+
+privacy:
+  store-last-ip: true
+
+logging:
+  successful-logins: true
+  failed-logins: true
+  password-changes: true
+  registrations: true
+  sensitive-admin-lookups: true
+
+debug: false
+
+messages:
+  welcome: "&eWelcome! Use &f/register <password> <confirm_password> &eor &f/login <password>"
+  already-registered: "&cYou are already registered!"
+  not-registered: "&cYou are not registered! Use &f/register <password> <confirm_password>"
+  register-success: "&aRegistration successful! You have been logged in automatically."
+  already-logged: "&cYou are already logged in!"
+  login-success: "&aLogin successful!"
+  auto-login-success: "&aSession restored! You have been logged in automatically."
+  not-logged-in: "&cYou are not logged in!"
+  logout-success: "&aYou have been logged out successfully!"
+  login-timeout-kick: "&cLogin time expired! Please reconnect and log in."
+  password-changed: "&aYour password has been changed successfully!"
+  password-reset: "&aThe password for player &f{player} &awas reset!"
+  wrong-password: "&cIncorrect password!"
+  passwords-not-match: "&cPasswords do not match!"
+  password-too-short: "&cPassword must be at least &f{min} &ccharacters long!"
+  password-too-long: "&cPassword must be at most &f{max} &ccharacters long!"
+  password-weak: "&cPassword must contain uppercase letters, lowercase letters, and numbers!"
+  password-recovered: "&aYour password was changed using the recovery code. Use /login with your new password."
+  must-login: "&cYou must be logged in to do that!"
+  must-login-move: "&cYou must be logged in to move!"
+  player-not-found: "&cPlayer &f{player} &cnot found!"
+  no-permission: "&cYou do not have permission to use this command!"
+  player-only: "&cThis command can only be used by players."
+  too-many-attempts: "&cToo many attempts! Wait &f{time} &cseconds."
+  session-expired: "&cYour session has expired. Please log in again."
+  unregister-confirm-required: "&cUse &f/unregister {player} --confirm &cto confirm permanent removal."
+  unregister-success: "&aPlayer &f{player} &ahas been unregistered successfully!"
+  unregistered-by-admin: "&cYour registration was removed by an administrator."
+  invalid-email: "&cInvalid email format!"
+  email-system-disabled: "&cThe email system is disabled or has not been initialized."
+  email-sending: "&eSending email..."
+  email-send-failed: "&cThe email could not be sent right now. Please try again later."
+  email-recover-logged-in: "&cYou are already logged in. Use &f/changepassword &cto change your password."
+  email-already-used: "&cThis email is already in use by another player!"
+  email-confirmation-sent: "&aConfirmation email sent to &f{email}&a!"
+  email-set-success: "&aEmail set successfully: &f{email}"
+  email-removed: "&aYour email has been removed."
+  email-confirmed: "&aEmail &f{email} &aconfirmed successfully!"
+  email-not-match: "&cThis email does not match the registered email!"
+  recovery-email-sent: "&aRecovery email sent to &f{email}&a!"
+  recovery-confirm-usage: "&cUse &f/email confirm <code> <new_password> <confirm_password>&c."
+  no-email-set: "&cYou do not have an email set. Use &f/email set <email>"
+  your-email: "&eYour email: &f{email}"
+  invalid-code: "&cInvalid or expired code!"
+  code-attempts-exceeded: "&cToo many invalid attempts. Request a new code."
+  command-cooldown: "&cWait &f{time} &cseconds before trying again."
+  config-reloaded: "&aConfiguration reloaded."
+  backup-created: "&aBackup created: &f{file}"
