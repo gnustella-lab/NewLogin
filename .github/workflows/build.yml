@@ -27,6 +27,6 @@ jobs:
       - name: Upload plugin jar
         uses: actions/upload-artifact@v7
         with:
-          name: NewLogin-4.0.2
-          path: target/NewLogin-4.0.2.jar
+          name: NewLogin-4.1.0
+          path: target/NewLogin-4.1.0.jar
           if-no-files-found: error

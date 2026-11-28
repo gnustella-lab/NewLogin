@@ -40,7 +40,7 @@ public class NewLogin extends JavaPlugin {
       this.registerCommand("newlogin", new NewLoginAdminCommand(this));
       this.registerCommand("email", new EmailCommand(this));
       this.getServer().getPluginManager().registerEvents(new PlayerListener(this), this);
-      this.getLogger().info("NewLogin 4.0.2 enabled.");
+      this.getLogger().info("NewLogin 4.1.0 enabled.");
    }
 
    public void onDisable() {

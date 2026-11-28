@@ -1,6 +1,6 @@
 main: com.newlogin.newlogin.NewLogin
 name: NewLogin
-version: 4.0.2
+version: 4.1.0
 api-version: "26.3"
 author: Gnu
 description: Authentication plugin for Minecraft with security features.

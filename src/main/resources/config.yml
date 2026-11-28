@@ -1,6 +1,6 @@
 # NewLogin Configuration File
 # Authentication plugin for Minecraft Paper 26.3 (Java 25)
-# Version 4.0.2
+# Version 4.1.0
 
 password:
   min-length: 6

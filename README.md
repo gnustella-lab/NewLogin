@@ -1,8 +1,8 @@
-# NewLogin 4.0.2 (decompiled source)
+# NewLogin 4.1.0 (decompiled source)
 
 [![Build](https://github.com/gnustella-lab/NewLogin/actions/workflows/build.yml/badge.svg)](https://github.com/gnustella-lab/NewLogin/actions/workflows/build.yml)
 
-Java source recovered from the compiled `NewLogin-4.0.2.jar` Minecraft server plugin, modernized for Paper 26.3 / Java 25 and built automatically with GitHub Actions.
+Java source recovered from the compiled `NewLogin-4.0.2.jar` Minecraft server plugin and released as **4.1.0**, modernized for Paper 26.3 / Java 25 and built automatically with GitHub Actions.
 
 ## How this source was obtained
 
@@ -18,11 +18,11 @@ Please note:
 
 | Field | Value |
 | --- | --- |
-| Artifact | `com.newlogin:newlogin:4.0.2` |
+| Artifact | `com.newlogin:newlogin:4.1.0` |
 | Plugin name | NewLogin |
 | Main class | `com.newlogin.newlogin.NewLogin` |
 | API version | 26.3 (Paper) |
-| Original target | Java 21 (original artifact) |
+| Original target | Java 21 (original 4.0.2 artifact) |
 | Current target | Java 25, Paper API `26.3.build.263-stable` |
 | Decompiler | Vineflower 1.12.0 |
 
@@ -41,7 +41,7 @@ Requirements: **JDK 25** and **Maven 3.9+**. The Paper API dependency is declare
 mvn clean package
 ```
 
-The built plugin jar will be written to `target/NewLogin-4.0.2.jar`.
+The built plugin jar will be written to `target/NewLogin-4.1.0.jar`.
 
 The same command runs in CI on every push and pull request via `.github/workflows/build.yml` (Temurin JDK 25 on `ubuntu-latest`); the resulting jar is uploaded as a workflow artifact.
 
