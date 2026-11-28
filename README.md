@@ -1,54 +1,61 @@
-# NewLogin 4.1.0 (decompiled source)
+# 🌟 NewLogin
 
-[![Build](https://github.com/gnustella-lab/NewLogin/actions/workflows/build.yml/badge.svg)](https://github.com/gnustella-lab/NewLogin/actions/workflows/build.yml)
+**NewLogin** is a powerful yet easy-to-use authentication plugin for Minecraft servers. Originally designed for simplicity, version 4.0 brings advanced security features while maintaining its lightweight and user-friendly approach.
 
-Java source recovered from the compiled `NewLogin-4.0.2.jar` Minecraft server plugin and released as **4.1.0**, modernized for Paper 26.3 / Java 25 and built automatically with GitHub Actions.
+---
 
-## How this source was obtained
+## 🔧 Commands
 
-The original artifact was extracted and then decompiled with **Vineflower 1.12.0** running on a Temurin JRE 21. The result was reorganised into a standard Maven project layout. No source code was available from the original build; everything under `src/main/java` is reconstructed from bytecode.
+### Player Commands
+| Command | Description |
+|---------|-------------|
+| `/register <password> <confirm>` | Create a new account |
+| `/login <password>` | Log in to your account |
+| `/logout` | Log out from your account |
+| `/changepassword <old> <new>` | Change your password |
+| `/email` | Manage email for password recovery |
 
-Please note:
+### Admin Commands
+| Command | Description |
+|---------|-------------|
+| `/resetpassword <player> <new>` | Reset a player's password |
+| `/unregister <player>` | Remove a player's registration |
+| `/newlogin reload` | Reload plugin configuration |
+| `/newlogin info <player>` | View player information |
+| `/newlogin list` | List all registered players |
+| `/newlogin stats` | View plugin statistics |
+| `/newlogin forcelogin <player>` | Force a player to login |
+| `/newlogin forcelogout <player>` | Force a player to logout |
+| `/newlogin setspawn` | Set the login spawn location |
 
-- Comments from the original source are not present in bytecode and cannot be recovered.
-- A few implementation details (synthetic methods, compiler-generated helpers) may differ from the original source, although the decompilation completed without errors and all 26 classes from the JAR are represented.
-- Use this code in accordance with the licensing terms of the original plugin.
+---
 
-## Project information
+## ✨ Features
 
-| Field | Value |
-| --- | --- |
-| Artifact | `com.newlogin:newlogin:4.1.0` |
-| Plugin name | NewLogin |
-| Main class | `com.newlogin.newlogin.NewLogin` |
-| API version | 26.3 (Paper) |
-| Original target | Java 21 (original 4.0.2 artifact) |
-| Current target | Java 25, Paper API `26.3.build.263-stable` |
-| Decompiler | Vineflower 1.12.0 |
+- 🔐 **Secure Authentication** — SHA-256 password hashing with salt
+- 🕐 **Session System** — Auto-login for returning players
+- 🛡️ **Full Protection** — Block movement, damage, interactions before login
+- 👻 **Invisibility Mode** — Hide unlogged players from others
+- 📍 **Login Spawn** — Teleport players to a safe location until login
+- 📧 **Email Recovery** — Password recovery via email (optional)
+- 🔒 **Brute-Force Protection** — Account lockout after failed attempts
+- 📊 **Statistics** — Track logins, registrations, and player data
+- ⚡ **Lightweight** — Minimal server impact (~57KB)
+- 🎨 **Customizable** — All messages and settings configurable
 
-## Features (as implemented in the code)
+---
 
-- Player registration and login with PBKDF2-HMAC-SHA256 password hashing (`$newlogin$v2$pbkdf2-sha256$` format), plus verification of two legacy hash formats.
-- Login timeout, IP and per-player lockout, optional invisibility/blindness while unauthenticated, and spawn/location restoration.
-- Email confirmation and password recovery over SMTP, with optional STARTTLS.
-- Administrative commands for reload, info, list, stats, force login/logout, spawn and backup.
+## 🎯 Best suited for:
 
-## Building
+- ✅ Small to medium-sized servers
+- ✅ Users who prefer simplicity with powerful features
+- ✅ Offline/cracked servers needing authentication
+- ✅ Servers wanting lightweight security without complex setup
 
-Requirements: **JDK 25** and **Maven 3.9+**. The Paper API dependency is declared in `pom.xml` and is resolved from the PaperMC Maven repository.
+---
 
-```bash
-mvn clean package
-```
+## 📋 Requirements
 
-The built plugin jar will be written to `target/NewLogin-4.1.0.jar`.
-
-The same command runs in CI on every push and pull request via `.github/workflows/build.yml` (Temurin JDK 25 on `ubuntu-latest`); the resulting jar is uploaded as a workflow artifact.
-
-## Layout
-
-```
-pom.xml                     Maven project descriptor recovered from the JAR
-src/main/java/...           Decompiled Java sources (17 files, 26 types)
-src/main/resources/...      plugin.yml and config.yml from the original JAR
-```
+- **Minecraft:** 26.3
+- **Server:** Paper, Spigot, or compatible forks
+- **Java:** 21 or higher
