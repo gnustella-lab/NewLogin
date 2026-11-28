@@ -172,7 +172,7 @@ public class LoginManager {
          this.plugin.getServer().getScheduler().runTaskLater(this.plugin, () -> {
             Player online = Bukkit.getPlayer(uuid);
             if (online != null && online.isOnline() && !this.isLoggedIn(uuid)) {
-               online.kickPlayer(this.plugin.getConfigManager().getMessage("login-timeout-kick"));
+               online.kick(this.plugin.getConfigManager().messageComponent("login-timeout-kick"));
             }
          }, timeout * 20L);
       }

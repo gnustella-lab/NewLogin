@@ -40,7 +40,7 @@ public class UnregisterCommand implements CommandExecutor, TabCompleter {
          Player online = target.getPlayer();
          if (online != null) {
             this.plugin.getLoginManager().setLoggedIn(uuid, false);
-            online.kickPlayer(this.plugin.getConfigManager().getMessage("unregistered-by-admin"));
+            online.kick(this.plugin.getConfigManager().messageComponent("unregistered-by-admin"));
          }
 
          sender.sendMessage(this.plugin.getConfigManager().formatMessage("unregister-success", "player", target.getName() == null ? args[0] : target.getName()));

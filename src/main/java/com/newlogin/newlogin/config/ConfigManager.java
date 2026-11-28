@@ -3,8 +3,9 @@ package com.newlogin.newlogin.config;
 import com.newlogin.newlogin.NewLogin;
 import java.util.List;
 import java.util.Locale;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -252,7 +253,7 @@ public class ConfigManager {
    }
 
    public String getMessage(String key) {
-      return this.color(this.config.getString("messages." + key, "&cMissing message: " + key));
+      return this.legacy(this.config.getString("messages." + key, "&cMissing message: " + key));
    }
 
    public String getMessage(String key, String placeholder) {
@@ -271,8 +272,19 @@ public class ConfigManager {
       return this.getMessage(key).replace("{" + placeholder + "}", value);
    }
 
-   public String color(String text) {
-      return ChatColor.translateAlternateColorCodes('&', text == null ? "" : text);
+   public Component color(String text) {
+      return LegacyComponentSerializer.legacyAmpersand().deserialize(text == null ? "" : text);
+   }
+
+   public Component messageComponent(String key) {
+      return this.color(this.config.getString("messages." + key, "&cMissing message: " + key));
+   }
+
+   private String legacy(String text) {
+      if (text == null) {
+         return "";
+      }
+      return text.replaceAll("&(?=[0-9a-fk-orA-FK-OR])", "§");
    }
 
    public boolean isDebugEnabled() {

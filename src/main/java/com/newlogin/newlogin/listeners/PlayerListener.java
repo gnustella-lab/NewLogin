@@ -18,7 +18,7 @@ import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.entity.FoodLevelChangeEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
-import org.bukkit.event.player.AsyncPlayerChatEvent;
+import io.papermc.paper.event.player.AsyncChatEvent;
 import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
@@ -73,7 +73,7 @@ public class PlayerListener implements Listener {
    }
 
    @EventHandler(ignoreCancelled = true)
-   public void onChat(AsyncPlayerChatEvent event) {
+   public void onChat(AsyncChatEvent event) {
       if (!this.isAuthenticated(event.getPlayer()) && this.plugin.getConfigManager().preventChatBeforeLogin()) {
          event.setCancelled(true);
          event.getPlayer().sendMessage(this.plugin.getConfigManager().getMessage("must-login"));
